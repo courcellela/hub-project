@@ -1,0 +1,263 @@
+/*
+ * FILE: css/main.css
+ * PURPOSE: Global styles, CSS variables, layout, header, hub grid, app cards,
+ *          hub footer, app panel overlay, back button, shared utilities.
+ * DEPENDS ON: Nothing — this is the base layer. All other CSS files depend on this.
+ */
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   All colors and key values are defined here for easy theming.
+   Every other CSS file references these variables.
+   ============================================================ */
+:root {
+  --bg-primary: #0d0d0d;        /* near-black main background */
+  --bg-secondary: #141414;      /* slightly lighter for panels/cards */
+  --bg-tertiary: #1a1a1a;       /* card backgrounds */
+  --cyan: #00f5ff;              /* electric cyan accent */
+  --pink: #ff007f;              /* hot pink accent */
+  --amber: #ffb300;             /* amber accent */
+  --text-primary: #e0e0e0;      /* main text color */
+  --text-secondary: #888;       /* muted text */
+  --text-dim: #555;             /* dim text for less important info */
+  --border-color: #222;         /* subtle borders */
+  --card-glow: rgba(0, 245, 255, 0.15);  /* cyan glow for card hover */
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+  --transition-speed: 0.3s;     /* standard transition time for all fades/slides */
+}
+
+/* ============================================================
+   GLOBAL RESET & BASE STYLES
+   Consistent box-model across all elements; zero out default margins/padding.
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   BASE HTML/BODY — dark background, dot-grid texture
+   The body uses a repeating radial gradient to simulate a retro
+   terminal dot-matrix or scanline effect.
+   ============================================================ */
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+body {
+  /* Subtle dot-grid texture using a repeating radial gradient */
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ============================================================
+   HUB CONTAINER — centered max-width wrapper for the dashboard
+   Flexbox column layout to stack header, grid, and footer vertically.
+   ============================================================ */
+.hub-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ============================================================
+   HUB HEADER — title, subtitle, decorative elements
+   ============================================================ */
+.hub-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* Main title "// APP HUB" in large mono font with blinking cursor */
+.hub-title {
+  font-family: var(--font-mono);
+  font-size: 3rem;
+  color: var(--cyan);
+  letter-spacing: 4px;
+  position: relative;
+  display: inline-block;
+}
+
+/* Blinking cursor pseudo-element appended to the title */
+.hub-title::after {
+  content: "_";
+  color: var(--pink);
+  animation: blink 1s step-end infinite;
+}
+
+.hub-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  letter-spacing: 2px;
+}
+
+/* Decorative gradient divider line below the header */
+.hub-divider {
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  margin: 16px auto 0;
+  border: none;
+}
+
+/* ============================================================
+   HUB GRID — 2x2 responsive grid of app cards
+   On screens narrower than 600px, collapses to a single column.
+   ============================================================ */
+.hub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 700px;
+}
+
+@media (max-width: 600px) {
+  .hub-grid {
+    grid-template-columns: 1fr; /* single column on mobile */
+  }
+}
+
+/* ============================================================
+   APP CARD — individual app tile in the grid
+   Each card shows an emoji icon, title, and short description.
+   Cards glow on hover with a pulsing box-shadow animation.
+   ============================================================ */
+.app-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 32px 24px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.app-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+  /* Pulsing glow animation on hover */
+  animation: card-glow 2s ease-in-out infinite;
+}
+
+.app-card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.app-card-title {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--cyan);
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.app-card-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* ============================================================
+   HUB FOOTER — status bar at the bottom of the dashboard
+   ============================================================ */
+.hub-footer {
+  margin-top: 50px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* ============================================================
+   APP PANEL OVERLAY — full-screen panel for each mini app
+   Hidden by default (opacity 0, visibility hidden, translated down).
+   Adding the .active class triggers the slide-up + fade-in transition.
+   ============================================================ */
+.app-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  z-index: 1000; /* sits above everything */
+  overflow-y: auto; /* scrollable if content overflows */
+  padding: 24px 20px 40px;
+
+  /* Slide-up + fade-in transition */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity var(--transition-speed), transform var(--transition-speed), visibility var(--transition-speed);
+}
+
+/* When the panel has the 'active' class, it becomes visible */
+.app-panel.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   BACK BUTTON — shared across all app panels, returns to hub
+   ============================================================ */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--cyan);
+  background: transparent;
+  border: 1px solid var(--cyan);
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background var(--transition-speed), color var(--transition-speed);
+  margin-bottom: 20px;
+}
+
+.back-btn:hover {
+  background: var(--cyan);
+  color: var(--bg-primary);
+}
+
+/* ============================================================
+   PANEL CONTENT WRAPPER — centers and constrains app panel width
+   ============================================================ */
+.panel-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   PANEL TITLE — mono font, cyan colored, used in every app panel
+   ============================================================ */
+.panel-title {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  color: var(--cyan);
+  margin-bottom: 24px;
+  letter-spacing: 2px;
+}

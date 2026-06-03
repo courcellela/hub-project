@@ -1,0 +1,63 @@
+/*
+ * FILE: css/snake.css
+ * PURPOSE: Styles for the Snake Game mini-app panel — layout, canvas, score, game-over overlay.
+ * DEPENDS ON: main.css (for CSS variables and base styles)
+ */
+
+/* Snake container — flexbox column to stack score, canvas, and game-over vertically */
+.snake-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Score display above the canvas — mono font, cyan color with pink number */
+.snake-score {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  color: var(--cyan);
+}
+
+.snake-score span {
+  color: var(--pink);
+}
+
+/* Game canvas — fixed border, dark background, responsive max-width */
+#snake-canvas {
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  max-width: 100%;
+  height: auto;
+}
+
+/* Game over overlay — centered text with Play Again button */
+.snake-gameover {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.snake-gameover h3 {
+  font-family: var(--font-mono);
+  color: var(--pink);
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+/* Play Again / Restart button — cyan background, mono font */
+.snake-restart-btn {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--bg-primary);
+  background: var(--cyan);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.snake-restart-btn:hover {
+  opacity: 0.85;
+}

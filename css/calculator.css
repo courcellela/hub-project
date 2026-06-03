@@ -1,0 +1,116 @@
+/*
+ * FILE: css/calculator.css
+ * PURPOSE: Styles for the Calculator mini-app panel — display, buttons, and layout.
+ * DEPENDS ON: main.css (for CSS variables and base styles)
+ */
+
+/* Calculator container — centered, fixed max-width, dark panel background */
+.calc {
+  max-width: 380px;
+  margin: 0 auto;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+}
+
+/* Calculator display area — shows expression (smaller) and current input (larger) */
+.calc-display {
+  background: var(--bg-primary);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  border: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+}
+
+/* Smaller expression line above the main input — shows the running calculation */
+.calc-expression {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  min-height: 20px;
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+}
+
+/* Main input display — large digits, right-aligned */
+.calc-input {
+  font-size: 2rem;
+  color: var(--text-primary);
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+  min-height: 36px;
+}
+
+/* Calculator button grid — 4 equal-width columns */
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Generic calculator button base — dark background, mono font, subtle border */
+.calc-btn {
+  padding: 16px 8px;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  transition: background 0.15s, border-color 0.15s;
+  text-align: center;
+  user-select: none;
+}
+
+.calc-btn:hover {
+  background: #252525;
+}
+
+.calc-btn:active {
+  transform: scale(0.95);
+}
+
+/* Cyan accent for operator buttons (+, -, ×, ÷) — matches the hub's primary accent */
+.calc-btn-op {
+  color: var(--cyan);
+  border-color: rgba(0, 245, 255, 0.2);
+}
+
+.calc-btn-op:hover {
+  background: rgba(0, 245, 255, 0.1);
+}
+
+/* Pink accent for the equals button — draws attention as the primary action */
+.calc-btn-eq {
+  color: var(--pink);
+  border-color: rgba(255, 0, 127, 0.3);
+  background: rgba(255, 0, 127, 0.08);
+}
+
+.calc-btn-eq:hover {
+  background: rgba(255, 0, 127, 0.2);
+}
+
+/* Amber accent for clear and backspace — warning/destructive action */
+.calc-btn-clear {
+  color: var(--amber);
+  border-color: rgba(255, 179, 0, 0.2);
+}
+
+.calc-btn-clear:hover {
+  background: rgba(255, 179, 0, 0.1);
+}
+
+/* Span 2 columns — used for the "0" button to match standard calculator layouts */
+.calc-btn-span2 {
+  grid-column: span 2;
+}

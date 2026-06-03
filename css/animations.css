@@ -1,0 +1,24 @@
+/*
+ * FILE: css/animations.css
+ * PURPOSE: All @keyframe animation and transition definitions used across the hub.
+ * DEPENDS ON: main.css (for CSS variable references in animation values)
+ */
+
+/* ============================================================
+   BLINK — used on the hub title's trailing cursor character
+   Creates a classic terminal-style blink effect by toggling opacity.
+   ============================================================ */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ============================================================
+   CARD-GLOW — pulsing box-shadow on app card hover
+   Oscillates between a subtle glow and a brighter, wider glow
+   to draw attention to the hovered card.
+   ============================================================ */
+@keyframes card-glow {
+  0%, 100% { box-shadow: 0 0 15px var(--card-glow); }
+  50% { box-shadow: 0 0 30px var(--card-glow), 0 0 60px var(--card-glow); }
+}
